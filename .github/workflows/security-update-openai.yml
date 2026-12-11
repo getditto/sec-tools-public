@@ -134,7 +134,8 @@ jobs:
         env:
           SEC_CASPER_KEY: ${{ secrets.SEC_CASPER_KEY }}
         run: |
-          if [ -z "$SEC_CASPER_KEY" ]; then
+          CLEAN_KEY=$(printf '%s' "$SEC_CASPER_KEY" | tr -d '[:space:]')
+          if [ -z "$CLEAN_KEY" ]; then
             echo "::error::SEC_CASPER_KEY is missing or empty."
             exit 1
           fi
@@ -151,7 +152,7 @@ jobs:
           wire_api = "responses"
           requires_openai_auth = true
           stream_idle_timeout_ms = 3600000
-          http_headers = { "X-Casper-Key" = "$SEC_CASPER_KEY" }
+          http_headers = { "X-Casper-Key" = "$CLEAN_KEY" }
           EOF
 
       - name: Run Codex
